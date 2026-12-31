@@ -1,0 +1,175 @@
+:root {
+  --bg: #050505;
+  --panel: rgba(20, 16, 18, 0.86);
+  --border: rgba(255, 212, 180, 0.22);
+  --text: #f7ece3;
+  --muted: #c9b5a6;
+  --accent: #f67092;
+  --accent-2: #ffe8b9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: radial-gradient(circle at 25% 15%, #191012 0%, var(--bg) 65%);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.stage {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  gap: 14px;
+}
+
+.card-frame {
+  position: relative;
+  height: min(84dvh, 920px);
+  aspect-ratio: 9 / 16;
+  max-width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(246, 112, 146, 0.12);
+  background: #050505;
+}
+
+#cardCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.loading-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(5, 5, 5, 0.78);
+  color: var(--accent-2);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  transition: opacity 0.35s ease;
+}
+
+.loading-badge.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 232, 185, 0.55);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, rgba(206, 30, 86, 0.85), rgba(246, 112, 146, 0.85));
+  border-color: rgba(255, 212, 218, 0.45);
+  color: #fff;
+}
+
+.dialog {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #141012;
+  color: var(--text);
+  padding: 22px;
+  width: min(92vw, 400px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dialog-form h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  color: var(--accent-2);
+}
+
+.dialog-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.dialog-form input,
+.dialog-form textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0b090a;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: rgba(25, 20, 22, 0.94);
+  border: 1px solid var(--border);
+  color: var(--accent-2);
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

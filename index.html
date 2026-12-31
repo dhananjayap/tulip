@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Tulip Bouquet</title>
+  <meta name="description" content="A 3D ASCII-art tulip bouquet wishing you a Happy New Year." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <div class="card-frame">
+      <canvas id="cardCanvas" width="1080" height="1920" aria-label="Happy New Year Tulip Bouquet"></canvas>
+      <div id="loadingBadge" class="loading-badge">Blooming your bouquet...</div>
+    </div>
+
+    <div class="toolbar" role="toolbar" aria-label="Greeting controls">
+      <button id="customizeBtn" class="btn btn-primary" type="button">Personalize</button>
+      <button id="copyLinkBtn" class="btn" type="button">Copy Link</button>
+      <button id="downloadBtn" class="btn" type="button">Save PNG</button>
+    </div>
+  </main>
+
+  <dialog id="customizeDialog" class="dialog">
+    <form id="customizeForm" method="dialog" class="dialog-form">
+      <h2>Personalize Your Wish</h2>
+      <label>
+        Recipient Name
+        <input id="inputTo" name="to" type="text" placeholder="e.g. Sarah" maxlength="40" />
+      </label>
+      <label>
+        Greeting Title
+        <input id="inputTitle" name="title" type="text" placeholder="Happy New Year 2027!" maxlength="50" />
+      </label>
+      <label>
+        Message
+        <textarea id="inputMsg" name="msg" rows="3" maxlength="160" placeholder="May your year bloom with joy, peace, and bright beginnings."></textarea>
+      </label>
+      <label>
+        From (optional)
+        <input id="inputFrom" name="from" type="text" placeholder="e.g. Warmly, Alex" maxlength="40" />
+      </label>
+      <div class="dialog-actions">
+        <button id="cancelBtn" class="btn" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Apply</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
